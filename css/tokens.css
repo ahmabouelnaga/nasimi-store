@@ -1,27 +1,36 @@
-/* Design tokens: the only place raw values live. */
+/* Design tokens: modern luxury optical boutique — deep emerald, champagne, pearl. */
 :root {
   /* Color */
-  --c-primary: #16130e;       /* ink: main buttons, headings */
-  --c-primary-hover: #000;
-  --c-secondary: #b99a5f;     /* gold: accents, links */
-  --c-secondary-dark: #8a6d36;
-  --c-secondary-soft: #ece4d4;
-  --c-bg: #f7f3ec;
-  --c-surface: #fffdf8;
-  --c-text: #16130e;
-  --c-muted: #6f675a;
-  --c-border: #e4dcc9;
-  --c-success: #2e7d4f;
+  --c-primary: #0b3d3a;       /* deep emerald-teal: main buttons, headings */
+  --c-primary-hover: #062e2b;
+  --c-primary-deep: #07332f;
+  --c-primary-soft: #e3eee7;  /* sage tint */
+  --c-mint: #d9ece2;
+  --c-secondary: #c6a15b;     /* champagne gold: refined accents */
+  --c-secondary-dark: #7a5a1e;/* accessible gold for text on pearl */
+  --c-secondary-soft: #f1e6cf;
+  --c-bg: #f7f3ea;            /* pearl ivory */
+  --c-surface: #fffdf7;
+  --c-surface-2: #fbf8f0;
+  --c-text: #1d2422;          /* warm charcoal */
+  --c-muted: #5d6b66;
+  --c-border: #ddd8c8;
+  --c-border-soft: #e8e2d2;
+  --c-success: #177245;
   --c-error: #b3261e;
-  --c-warning: #a86a00;
-  --c-wa: #1faa57;
-  --c-focus: #8a6d36;
+  --c-warning: #8a5a00;
+  --c-wa: #0e7a3e;
+  --c-wa-hover: #0a6533;
+  --c-focus: #0b6b5e;
+  --gradient-primary: linear-gradient(135deg, #0e4a45 0%, #0b3d3a 55%, #07332f 100%);
+  --gradient-gold: linear-gradient(135deg, #e8d9b8 0%, #c6a15b 100%);
+  --gradient-media: radial-gradient(circle at 78% 18%, rgba(198,161,91,.34), transparent 34%), radial-gradient(circle at 18% 88%, rgba(217,236,226,.95), transparent 46%), linear-gradient(145deg, #eef3ec 0%, #e3eee7 48%, #f1e6cf 100%);
   /* Type */
   --f-ar: 'Cairo', 'Tajawal', system-ui, sans-serif;
   --f-en: 'Inter', system-ui, sans-serif;
   --f-brand: 'Marcellus', serif;
-  --t-h1: clamp(28px, 4.6vw, 44px);
-  --t-h2: clamp(21px, 2.6vw, 28px);
+  --t-h1: clamp(32px, 5vw, 54px);
+  --t-h2: clamp(22px, 2.8vw, 32px);
   --t-h3: 17px;
   --t-body: 15.5px;
   --t-caption: 13px;
@@ -30,11 +39,12 @@
   /* Spacing */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 80px;
   /* Shape */
-  --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-pill: 999px;
-  --shadow-1: 0 1px 2px rgba(22,19,14,.06);
-  --shadow-2: 0 10px 28px rgba(22,19,14,.10);
-  --h-btn: 46px;
-  --h-btn-sm: 38px;
+  --r-sm: 10px; --r-md: 14px; --r-lg: 22px; --r-xl: 28px; --r-pill: 999px;
+  --shadow-1: 0 2px 10px rgba(11,61,58,.06), 0 1px 3px rgba(11,61,58,.05);
+  --shadow-2: 0 18px 42px rgba(11,61,58,.14), 0 4px 14px rgba(11,61,58,.08);
+  --shadow-btn: 0 10px 24px rgba(11,61,58,.20);
+  --h-btn: 48px;
+  --h-btn-sm: 40px;
   --tap: 44px;
-  --header-h: 64px;
+  --header-h: 68px;
 }
