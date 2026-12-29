@@ -6,13 +6,14 @@
   function parse() {
     var raw = location.hash.replace(/^#\/?/, ''), qi = raw.indexOf('?'), path = qi >= 0 ? raw.slice(0, qi) : raw, params = {};
     if (qi >= 0) raw.slice(qi + 1).split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) params[p[0]] = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); });
-    var seg = path.split('/').filter(Boolean).map(decodeURIComponent);
+    var seg = path.split('/').filter(Boolean).map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } });
     var r = { name: 'home', params: params, q: params.q || '' };
     if (seg[0] === 'shop') { r.name = 'shop'; r.key = seg[1] || 'all'; }
     else if (seg[0] === 'brand' && seg[1]) { r.name = 'brand'; r.id = seg[1]; r.key = params.cat || 'all'; }
     else if (seg[0] === 'brands') r.name = 'brands';
     else if (seg[0] === 'product' && seg[1]) { r.name = 'product'; r.id = seg[1]; }
     else if (seg[0] === 'about') r.name = 'about';
+    else if (seg[0] === 'shipping' || seg[0] === 'returns' || seg[0] === 'privacy') { r.name = 'policy'; r.id = seg[0]; }
     else if (seg.length) r.name = 'notFound';
     return r;
   }
@@ -36,7 +37,7 @@
     lastKey = key;
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
-    var topWa = NS.$('#topbar-wa'); if (topWa) { topWa.textContent = ''; topWa.appendChild(document.createTextNode(t('topbarContact') + ' ')); topWa.appendChild(h('bdo', { a: { dir: 'ltr' }, text: '+201500059484' })); }
+    var topWa = NS.$('#topbar-wa'); if (topWa) { topWa.href = NS.waUrl(); topWa.textContent = ''; topWa.appendChild(document.createTextNode(t('topbarContact') + ' ')); topWa.appendChild(h('bdo', { a: { dir: 'ltr' }, text: NS.waDisplay() })); }
     var to = NS.$('#topbar-original'); if (to) to.textContent = t('topbarOriginal');
     updateCount();
   }
@@ -57,9 +58,16 @@
     NS.loadProducts().then(function (list) {
       var changed = state.status !== 'ready' || JSON.stringify(list) !== JSON.stringify(state.products);
       state.products = list; state.status = 'ready';
-      if (changed) render();
+      var rev = NS.Cart.revalidate(list);
+      if (changed) render(); else updateCount();
+      if ((rev.removed.length || rev.updated.length) && C.Toast) {
+        C.Toast(t(rev.removed.length ? 'cartUnavailable' : 'cartUpdated'), [
+          { text: t('viewCart'), kind: 'secondary', onclick: function () { C.openCart(); } }
+        ]);
+      }
     }).catch(function () { if (state.status !== 'ready') { state.status = 'error'; render(); } });
   }
   document.documentElement.lang = state.lang;
+  NS.initAnalytics();
   boot();
 })(window.NS);

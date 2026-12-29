@@ -186,3 +186,8 @@
 @media (min-width: 861px) { .cart-bar { display: none; } }
 @media (max-width: 520px) { #topbar-original { display: none; } .topbar-inner { justify-content: center; } }
 @media (max-width: 1120px) { .nav-desktop a { padding: 8px 10px; font-size: 14px; } .nav-desktop { margin-inline-start: 0; } }
+
+/* Policy pages */
+.policy { padding-bottom: var(--s8); }
+.policy-body { max-width: 760px; display: flex; flex-direction: column; gap: var(--s3); }
+.policy-body p { color: var(--c-text); }

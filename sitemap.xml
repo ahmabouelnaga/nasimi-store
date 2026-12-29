@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hash-routed SPA: only the home URL is separately indexable until
+     product pages get real URLs. Category/product hashes are listed for
+     completeness but search engines may treat them as the home page. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ahmabouelnaga.github.io/nasimi-store/</loc></url>
+</urlset>

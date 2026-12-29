@@ -8,11 +8,13 @@
     s.setAttribute('viewBox', '0 0 330 64'); s.setAttribute('class', 'wordmark'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'NASIMI');
     s.innerHTML = WORDMARK; return s;
   }
-  var NAV = [['navHome', '#/', 'home'], ['navLenses', '#/shop/lenses', 'lenses'], ['navSolutions', '#/shop/solutions', 'solutions'], ['navAccessories', '#/shop/accessories', 'accessories'], ['navBrands', '#/brands', 'brands'], ['navAbout', '#/about', 'about'], ['navContact', 'https://wa.me/' + NS.CFG.whatsappNumber, 'contact']];
+  var NAV = [['navHome', '#/', 'home'], ['navLenses', '#/shop/lenses', 'lenses'], ['navSolutions', '#/shop/solutions', 'solutions'], ['navAccessories', '#/shop/accessories', 'accessories'], ['navBrands', '#/brands', 'brands'], ['navAbout', '#/about', 'about'], ['navContact', NS.waUrl(), 'contact']];
 
+  var searchSeq = 0;
   C.SearchBar = function (value, cls) {
-    var inp = h('input', { class: 'input', a: { type: 'search', placeholder: t('searchPh'), 'aria-label': t('search'), enterkeyhint: 'search', autocomplete: 'off', list: 'search-sugg' }, value: value || '' });
-    var dl = h('datalist', { id: 'search-sugg' });
+    var listId = 'search-sugg-' + (++searchSeq);
+    var inp = h('input', { class: 'input', a: { type: 'search', placeholder: t('searchPh'), 'aria-label': t('search'), enterkeyhint: 'search', autocomplete: 'off', list: listId }, value: value || '' });
+    var dl = h('datalist', { id: listId });
     var form = h('form', { class: 'search-form ' + (cls || ''), a: { role: 'search' } }, NS.icon('search'), inp, dl);
     function fill() {
       NS.clear(dl); var q = inp.value.trim().toLowerCase(); if (q.length < 2) return;
@@ -48,11 +50,12 @@
       h('nav', { onclick: NS.closeMenu }, NAV.map(function (n) { var ext = n[1].indexOf('http') === 0; return h('a', { text: t(n[0]), a: { href: n[1], target: ext ? '_blank' : null, rel: ext ? 'noopener' : null } }); })),
       h('div', { style: 'padding:16px' }, h('button', { class: 'btn btn-ghost btn-block', a: { type: 'button' }, text: state.lang === 'ar' ? 'English' : 'عربي', onclick: function () { NS.closeMenu(); NS.toggleLang(); } })));
     document.body.appendChild(sheet);
+    var closeBtn = NS.$('.icon-btn', sheet); if (closeBtn) closeBtn.focus();
   };
   NS.closeMenu = function () { var m = NS.$('#menu-sheet'); if (m) { m.remove(); if (!NS.$('.cart-drawer')) C.closeOverlay(); } };
 
   C.Footer = function () {
-    var wa = 'https://wa.me/' + NS.CFG.whatsappNumber;
+    var wa = NS.waUrl();
     var social = NS.CFG.social || {}, soc = h('div', { class: 'footer-social' });
     ['instagram', 'facebook', 'tiktok'].forEach(function (k) { if (social[k]) soc.appendChild(h('a', { text: k[0].toUpperCase(), a: { href: social[k], target: '_blank', rel: 'noopener', 'aria-label': k } })); });
     return h('footer', { class: 'footer' },
@@ -61,9 +64,10 @@
         h('div', { class: 'footer-col' }, h('h3', { text: t('footerShop') }),
           h('a', { text: t('catClear'), a: { href: '#/shop/clear' } }), h('a', { text: t('catColored'), a: { href: '#/shop/colored' } }), h('a', { text: t('catSolutions'), a: { href: '#/shop/solutions' } }), h('a', { text: t('catAccessories'), a: { href: '#/shop/accessories' } }), h('a', { text: t('navBrands'), a: { href: '#/brands' } })),
         h('div', { class: 'footer-col' }, h('h3', { text: t('footerHelp') }),
-          h('a', { text: t('navContact'), a: { href: wa, target: '_blank', rel: 'noopener' } }), h('a', { text: t('navAbout'), a: { href: '#/about' } })),
+          h('a', { text: t('navContact'), a: { href: wa, target: '_blank', rel: 'noopener' } }), h('a', { text: t('navAbout'), a: { href: '#/about' } }),
+          h('a', { text: t('policyShipping'), a: { href: '#/shipping' } }), h('a', { text: t('policyReturns'), a: { href: '#/returns' } }), h('a', { text: t('policyPrivacy'), a: { href: '#/privacy' } })),
         h('div', { class: 'footer-col' }, h('h3', { text: t('footerContact') }),
-          h('a', { a: { href: wa, target: '_blank', rel: 'noopener' } }, t('whatsapp') + ' ', h('bdo', { a: { dir: 'ltr' }, text: '+20 150 005 9484' })),
+          h('a', { a: { href: wa, target: '_blank', rel: 'noopener' } }, t('whatsapp') + ' ', h('bdo', { a: { dir: 'ltr' }, text: NS.waDisplay() })),
           h('span', { text: t('footerHours') }), soc)),
       h('div', { class: 'footer-bottom container' }, h('bdo', { a: { dir: 'ltr' }, text: '© ' + new Date().getFullYear() + ' ' + t('rights') })));
   };
@@ -102,7 +106,7 @@
       panel.appendChild(h('div', { class: 'filter-head-m' }, h('h2', { text: t('filters'), style: 'font-size:18px' }), h('button', { class: 'icon-btn', a: { type: 'button', 'aria-label': t('close') }, onclick: close }, NS.icon('close'))));
       if (ctx.brands.length > 1) panel.appendChild(chipGroup(t('fBrand'), ctx.brands, 'brand'));
       if (ctx.colors.length) panel.appendChild(chipGroup(t('fColor'), ctx.colors, 'color', function (v) { return t('colorNames')[v] || v; }));
-      if (ctx.durations.length) panel.appendChild(chipGroup(t('fDuration'), ctx.durations, 'dur', function (v) { return v === '1 Day' ? t('daily') : v === 'Monthly' ? t('monthly') : v === 'Quarterly' ? t('quarterly') : v; }));
+      if (ctx.durations.length) panel.appendChild(chipGroup(t('fDuration'), ctx.durations, 'dur', function (v) { return v === '1 Day' ? t('daily') : v === 'Monthly' ? t('monthly') : v === 'Quarterly' ? t('quarterly') : v === 'Yearly' ? t('yearly') : v; }));
       var min = h('input', { class: 'input', a: { type: 'number', inputmode: 'numeric', min: '0', placeholder: t('min'), 'aria-label': t('min') }, value: f.min || '' });
       var max = h('input', { class: 'input', a: { type: 'number', inputmode: 'numeric', min: '0', placeholder: t('max'), 'aria-label': t('max') }, value: f.max || '' });
       function pr() { f.min = min.value; f.max = max.value; if (!isMobile()) ctx.onChange(f); }
@@ -112,7 +116,7 @@
       foot.appendChild(C.Button({ text: t('apply'), kind: 'primary', size: 'sm', onclick: function () { pr(); ctx.onChange(f); close(); } }));
       panel.appendChild(foot);
     }
-    function open() { panel.classList.add('is-open'); C.openOverlay(close); NS.$('#overlay').style.zIndex = 65; }
+    function open() { panel.classList.add('is-open'); C.openOverlay(close); var o = NS.$('#overlay'); if (o) o.style.zIndex = 65; var cb = NS.$('.filter-head-m .icon-btn', panel); if (cb) cb.focus(); }
     function close() { panel.classList.remove('is-open'); C.closeOverlay(); }
     draw();
     return { el: panel, open: open, close: close };
