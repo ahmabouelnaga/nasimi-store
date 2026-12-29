@@ -2,11 +2,18 @@
 (function (NS) {
   'use strict';
   var h = NS.h, t = NS.t, C = NS.C, state = NS.state;
-  var WORDMARK = '<text x="50%" y="46" text-anchor="middle" font-family="Marcellus, serif" font-size="46" letter-spacing="7" fill="currentColor">NASIMI</text><path class="spark spark-1" fill="currentColor" d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z"/><path class="spark spark-2" fill="currentColor" d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z"/>';
-  function wordmark() {
-    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('viewBox', '0 0 330 64'); s.setAttribute('class', 'wordmark'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'NASIMI');
-    s.innerHTML = WORDMARK; return s;
+  /* Logo lockup: emerald badge with a gold lens-ring / N mark + NASIMI wordmark.
+     Decorative only — the surrounding link/region carries the accessible name. */
+  var LOGO_MARK = '<circle class="logo-mark-ring" cx="24" cy="24" r="17.5"/><circle class="logo-mark-ring logo-mark-ring-inner" cx="24" cy="24" r="12.5"/><path class="logo-mark-n" d="M17.5 31.5v-15l13 15v-15"/><path class="logo-mark-spark" d="M36.5 7.5l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1z"/>';
+  function logoLockup(variant) {
+    var mark = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    mark.setAttribute('viewBox', '0 0 48 48'); mark.setAttribute('class', 'logo-mark'); mark.setAttribute('aria-hidden', 'true'); mark.setAttribute('focusable', 'false');
+    mark.innerHTML = LOGO_MARK;
+    return h('span', { class: 'logo-lockup' + (variant ? ' logo-lockup--' + variant : ''), a: { dir: 'ltr' } },
+      h('span', { class: 'logo-badge' }, mark),
+      h('span', { class: 'logo-text' },
+        h('span', { class: 'logo-name', text: 'NASIMI' }),
+        h('span', { class: 'logo-tag', text: 'ناسيمي · CLEAR VISION' })));
   }
   var NAV = [['navHome', '#/', 'home'], ['navLenses', '#/shop/lenses', 'lenses'], ['navSolutions', '#/shop/solutions', 'solutions'], ['navAccessories', '#/shop/accessories', 'accessories'], ['navBrands', '#/brands', 'brands'], ['navAbout', '#/about', 'about'], ['navContact', NS.waUrl(), 'contact']];
 
@@ -28,13 +35,13 @@
 
   C.Header = function (route) {
     var active = route.name === 'shop' ? (route.key === 'lenses' || route.key === 'clear' || route.key === 'colored' ? 'lenses' : route.key) : route.name;
-    function navLinks() { return NAV.map(function (n) { var ext = n[1].indexOf('http') === 0; return h('a', { text: t(n[0]), a: { href: n[1], target: ext ? '_blank' : null, rel: ext ? 'noopener' : null }, class: active === n[2] ? 'is-active' : '' }); }); }
+    function navLinks() { return NAV.map(function (n) { var ext = n[1].indexOf('http') === 0, on = active === n[2]; return h('a', { text: t(n[0]), a: { href: n[1], target: ext ? '_blank' : null, rel: ext ? 'noopener' : null, 'aria-current': on ? 'page' : null }, class: on ? 'is-active' : '' }); }); }
     var count = h('span', { class: 'badge-count', id: 'cart-count', text: String(NS.Cart.count()) });
     if (!NS.Cart.count()) count.classList.add('hidden');
     var cartBtn = h('button', { class: 'icon-btn', a: { type: 'button', 'aria-label': t('cart') }, onclick: function () { C.openCart(); } }, NS.icon('cart'), count);
     var lang = h('button', { class: 'btn btn-ghost lang-btn desk', a: { type: 'button' }, text: state.lang === 'ar' ? 'English' : 'عربي', onclick: NS.toggleLang });
     var menuBtn = h('button', { class: 'icon-btn menu-btn', a: { type: 'button', 'aria-label': t('menu') }, onclick: NS.openMenu }, NS.icon('menu'));
-    var logo = h('a', { class: 'logo', a: { href: '#/', 'aria-label': 'NASIMI' } }, wordmark(), h('span', { class: 'tagline', text: 'CLEAR VISION · BETTER DAYS' }));
+    var logo = h('a', { class: 'logo', a: { href: '#/', 'aria-label': 'NASIMI — ناسيمي' } }, logoLockup());
     var inner = h('div', { class: 'container header-inner' }, menuBtn, logo, h('nav', { class: 'nav-desktop', a: { 'aria-label': 'main' } }, navLinks()),
       C.SearchBar(route.q || '', 'desk'), h('div', { class: 'header-actions' }, lang, cartBtn));
     var header = h('header', { class: 'site-header' }, inner, h('div', { class: 'mobile-search' }, C.SearchBar(route.q || '', '')));
@@ -45,9 +52,9 @@
     NS.closeMenu();
     C.openOverlay(NS.closeMenu);
     var sheet = h('div', { class: 'sheet menu-sheet', id: 'menu-sheet', a: { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('menu') } },
-      h('div', { class: 'sheet-head' }, h('strong', { text: 'NASIMI', style: 'font-family:var(--f-brand);letter-spacing:4px' }),
+      h('div', { class: 'sheet-head' }, logoLockup('sheet'),
         h('button', { class: 'icon-btn', a: { type: 'button', 'aria-label': t('close') }, onclick: NS.closeMenu }, NS.icon('close'))),
-      h('nav', { onclick: NS.closeMenu }, NAV.map(function (n) { var ext = n[1].indexOf('http') === 0; return h('a', { text: t(n[0]), a: { href: n[1], target: ext ? '_blank' : null, rel: ext ? 'noopener' : null } }); })),
+      h('nav', { onclick: NS.closeMenu }, NAV.map(function (n) { var ext = n[1].indexOf('http') === 0, on = !ext && (location.hash === n[1] || (n[2] === 'home' && (!location.hash || location.hash === '#'))); return h('a', { text: t(n[0]), a: { href: n[1], target: ext ? '_blank' : null, rel: ext ? 'noopener' : null, 'aria-current': on ? 'page' : null }, class: on ? 'is-active' : '' }); })),
       h('div', { style: 'padding:16px' }, h('button', { class: 'btn btn-ghost btn-block', a: { type: 'button' }, text: state.lang === 'ar' ? 'English' : 'عربي', onclick: function () { NS.closeMenu(); NS.toggleLang(); } })));
     document.body.appendChild(sheet);
     var closeBtn = NS.$('.icon-btn', sheet); if (closeBtn) closeBtn.focus();
@@ -60,7 +67,7 @@
     ['instagram', 'facebook', 'tiktok'].forEach(function (k) { if (social[k]) soc.appendChild(h('a', { text: k[0].toUpperCase(), a: { href: social[k], target: '_blank', rel: 'noopener', 'aria-label': k } })); });
     return h('footer', { class: 'footer' },
       h('div', { class: 'container footer-inner' },
-        h('div', null, wordmark(), h('div', { class: 'tagline', text: 'CLEAR VISION · BETTER DAYS', style: 'font-size:9px;letter-spacing:3.5px;direction:ltr;margin-top:4px' }), h('p', { text: t('footerAbout') })),
+        h('div', null, logoLockup('footer'), h('p', { text: t('footerAbout') })),
         h('div', { class: 'footer-col' }, h('h3', { text: t('footerShop') }),
           h('a', { text: t('catClear'), a: { href: '#/shop/clear' } }), h('a', { text: t('catColored'), a: { href: '#/shop/colored' } }), h('a', { text: t('catSolutions'), a: { href: '#/shop/solutions' } }), h('a', { text: t('catAccessories'), a: { href: '#/shop/accessories' } }), h('a', { text: t('navBrands'), a: { href: '#/brands' } })),
         h('div', { class: 'footer-col' }, h('h3', { text: t('footerHelp') }),
