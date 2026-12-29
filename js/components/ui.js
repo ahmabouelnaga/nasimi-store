@@ -6,7 +6,7 @@
   C.Button = function (o) {   // {text, kind:'primary|secondary|ghost|wa', size:'sm', block, onclick, href, icon, disabled, type}
     var cls = 'btn btn-' + (o.kind || 'primary') + (o.size === 'sm' ? ' btn-sm' : '') + (o.block ? ' btn-block' : '');
     var b = h(o.href ? 'a' : 'button', { class: cls, onclick: o.onclick, a: o.href ? { href: o.href } : { type: o.type || 'button' } }, o.icon ? NS.icon(o.icon) : null, o.text);
-    if (o.disabled) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
+    if (o.disabled) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); if (o.href) b.onclick = function (e) { e.preventDefault(); }; }
     return b;
   };
 
@@ -46,10 +46,30 @@
     toastTimer = setTimeout(function () { NS.clear(wrap); }, 5000);
   };
 
-  /* Modal: overlay + sheet container managed by id. */
+  /* Modal: overlay + sheet container managed by id, with focus return + basic trap. */
+  var lastFocused = null;
   C.openOverlay = function (onClose) {
+    var existing = NS.$('#overlay');
+    if (existing) { existing.onclick = onClose; return existing; }
+    lastFocused = document.activeElement;
     var o = h('div', { class: 'overlay', id: 'overlay', onclick: onClose });
     document.body.appendChild(o); document.body.style.overflow = 'hidden'; return o;
   };
-  C.closeOverlay = function () { var o = NS.$('#overlay'); if (o) o.remove(); document.body.style.overflow = ''; };
+  C.closeOverlay = function () {
+    var o = NS.$('#overlay'); if (o) o.remove();
+    document.body.style.overflow = '';
+    if (lastFocused && document.contains(lastFocused) && lastFocused.focus) lastFocused.focus();
+    lastFocused = null;
+  };
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || !NS.$('#overlay')) return;
+    var sheet = NS.$('.cart-drawer') || NS.$('#menu-sheet') || NS.$('#filter-panel.is-open');
+    if (!sheet) return;
+    var f = NS.$$('a[href], button:not([disabled]), input, select, textarea, [tabindex="-1"]', sheet)
+      .filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 })(window.NS);

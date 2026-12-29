@@ -60,9 +60,22 @@
   };
   P.about = function () {
     var root = h('div', { class: 'container' }, crumbs([{ text: t('home'), href: '#/' }, { text: t('navAbout') }]), P.aboutBlock());
-    root.appendChild(h('div', { style: 'padding-bottom:32px' }, C.Button({ text: t('askWa'), kind: 'wa', icon: 'wa', href: 'https://wa.me/' + NS.CFG.whatsappNumber })));
+    root.appendChild(h('div', { style: 'padding-bottom:32px' }, C.Button({ text: t('askWa'), kind: 'wa', icon: 'wa', href: NS.waUrl() })));
     NS.setMeta(t('navAbout') + ' | NASIMI', t('aboutText'));
     return root;
+  };
+
+  /* ---------- Policy pages (shipping / returns / privacy) ---------- */
+  P.policy = function (r) {
+    var map = { shipping: ['policyShipping', 'policyShippingBody'], returns: ['policyReturns', 'policyReturnsBody'], privacy: ['policyPrivacy', 'policyPrivacyBody'] };
+    var m = map[r.id] || map.shipping;
+    var body = h('div', { class: 'policy-body' });
+    String(t(m[1])).split('\n').forEach(function (para) { if (para.trim()) body.appendChild(h('p', { text: para })); });
+    body.appendChild(h('div', { style: 'margin-top:20px' }, C.Button({ text: t('askWa'), kind: 'wa', icon: 'wa', href: NS.waUrl() })));
+    NS.setMeta(t(m[0]) + ' | NASIMI', String(t(m[1])).split('\n')[0]);
+    return h('div', { class: 'container policy' },
+      crumbs([{ text: t('home'), href: '#/' }, { text: t(m[0]) }]),
+      h('div', { class: 'page-head' }, h('h1', { text: t(m[0]) })), body);
   };
 
   /* ---------- Brands ---------- */
@@ -126,7 +139,19 @@
     }
     var grid;
     if (!list.length) grid = h('div', { class: 'product-grid' }, stateBox('search', t('emptyTitle'), t('emptyD'), C.Button({ text: t('resetFilters'), kind: 'primary', href: isBrand ? '#/brand/' + encodeURIComponent(brandName) : '#/shop/' + key })));
-    else grid = C.ProductGrid(list);
+    else {
+      var shown = 48;
+      grid = h('div');
+      var drawGrid = function () {
+        NS.clear(grid);
+        grid.appendChild(C.ProductGrid(list.slice(0, shown)));
+        if (list.length > shown) {
+          grid.appendChild(h('div', { class: 'show-more' },
+            C.Button({ text: t('showMore') + ' (' + (list.length - shown) + ')', kind: 'secondary', onclick: function () { shown += 48; drawGrid(); } })));
+        }
+      };
+      drawGrid();
+    }
     var filtBtn = C.Button({ text: t('filter'), kind: 'ghost', size: 'sm', onclick: fp.open }); filtBtn.classList.add('filter-btn');
     var root = h('div', { class: 'container' },
       crumbs(bc),
@@ -159,9 +184,9 @@
     var spec = h('table', { class: 'spec-table' });
     function row(k, v) { if (v) spec.appendChild(h('tr', null, h('th', { text: t(k) }), h('td', { text: v }))); }
     row('spBrand', p.brand); row('spType', type);
-    row('spDuration', p.duration === '1 Day' ? t('daily') : p.duration === 'Monthly' ? t('monthly') : p.duration === 'Quarterly' ? t('quarterly') : '');
+    row('spDuration', p.duration === '1 Day' ? t('daily') : p.duration === 'Monthly' ? t('monthly') : p.duration === 'Quarterly' ? t('quarterly') : p.duration === 'Yearly' ? t('yearly') : p.duration);
     row('spColors', p.colors.map(function (c) { return t('colorNames')[c] || c; }).join(' / '));
-    row('spPower', NS.isToric(p) ? 'Toric (SPH / CYL / AX)' : p.power ? t('spPowerYes') : t('spPowerNo'));
+    row('spPower', NS.isToric(p) ? 'Toric (SPH / CYL / AX)' : NS.isMultifocal(p) ? 'Multifocal (SPH / ADD)' : p.power ? t('spPowerYes') : t('spPowerNo'));
     var rel = NS.visible().filter(function (x) { return x !== p && x.brand === p.brand && x.category === p.category; }).slice(0, 4);
     if (rel.length < 4) NS.visible().forEach(function (x) { if (rel.length < 4 && x !== p && x.category === p.category && rel.indexOf(x) < 0) rel.push(x); });
     var root = h('div', { class: 'container' },

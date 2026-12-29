@@ -4,12 +4,22 @@ window.NASIMI_CONFIG = {
   whatsappNumber: '201500059484',
 
   // Google Sheet published as CSV (File -> Share -> Publish to web -> CSV).
-  // Leave empty ('') to use the bundled products.json instead.
+  // Leave empty ('') to use the bundled products-fallback.csv instead.
   // Sheet columns: id,title,brand,category,price,colors,duration,power,image,stock
+  // Optional columns: image2..image6, rating, toric, multifocal,
+  // sph_min, sph_max, sph_step, cyl_values, add_values (lists separated by |).
   sheetCsvUrl: 'https://docs.google.com/spreadsheets/d/1ZNLR38JR8wjwzy25WQVqpPOzfSqcuJICb4eNMzTKkJs/gviz/tq?tqx=out:csv',
 
-  // Fallback data file
-  productsJsonUrl: 'products.json',
+  // Optional Google Analytics 4 measurement ID (e.g. 'G-XXXXXXXXXX').
+  // Leave empty to load no analytics.
+  analyticsId: '',
+
+  // Optional social links shown in the footer. Leave a value empty to hide it.
+  social: {
+    instagram: '',
+    facebook: '',
+    tiktok: ''
+  },
 
   // Built-in photos by product id. A photo typed in the Sheet (columns image, image2 ... image6,
   // or several links in 'image' separated by |) takes priority over these.

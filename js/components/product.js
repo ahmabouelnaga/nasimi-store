@@ -5,7 +5,14 @@
 
   function media(p, cls) {
     var box = h('div', { class: cls });
-    function letter() { NS.clear(box); box.appendChild(h('span', { class: 'pcard-letter', text: (p.brand[0] || 'N') })); }
+    function letter() {
+      NS.clear(box);
+      var tint = p.colors && p.colors.length ? NS.COLOR_HEX[p.colors[0]] : '';
+      if (tint) box.style.background = 'linear-gradient(135deg, #f1e9d8, ' + tint + '33)';
+      box.appendChild(h('span', { class: 'pcard-placeholder' },
+        h('span', { class: 'pcard-letter', text: (p.brand[0] || 'N') }),
+        h('span', { class: 'pcard-placeholder-brand', text: p.brand })));
+    }
     if (p.image) {
       var img = h('img', { a: { src: p.image, alt: p.title, loading: 'lazy', decoding: 'async' } });
       img.onerror = letter; box.appendChild(img);
@@ -16,7 +23,7 @@
 
   C.ProductCard = function (p, o) {
     o = o || {};
-    var needsPower = p.power || NS.isToric(p);
+    var needsPower = p.power || NS.isToric(p) || NS.isMultifocal(p);
     var card = h('article', { class: 'card pcard' + (p.image ? '' : ' no-img') });
     var badges = h('div', { class: 'pcard-badges' });
     if (o.isNew) badges.appendChild(C.Badge(t('newBadge'), true));
@@ -61,9 +68,9 @@
     var main = h('div', { class: 'gallery-main' });
     function show(ix) {
       NS.clear(main);
-      if (!images.length) { main.appendChild(h('span', { class: 'pcard-letter', text: (p.brand[0] || 'N') })); return; }
+      if (!images.length) { main.appendChild(h('span', { class: 'pcard-placeholder' }, h('span', { class: 'pcard-letter', text: (p.brand[0] || 'N') }), h('span', { class: 'pcard-placeholder-brand', text: p.brand }))); return; }
       var img = h('img', { a: { src: images[ix], alt: p.title, decoding: 'async' } });
-      img.onerror = function () { NS.clear(main); main.appendChild(h('span', { class: 'pcard-letter', text: (p.brand[0] || 'N') })); };
+      img.onerror = function () { NS.clear(main); main.appendChild(h('span', { class: 'pcard-placeholder' }, h('span', { class: 'pcard-letter', text: (p.brand[0] || 'N') }), h('span', { class: 'pcard-placeholder-brand', text: p.brand }))); };
       main.appendChild(img);
     }
     show(0);
@@ -81,8 +88,8 @@
 
   /* ProductOptions: power picker (per eye), quantity. getSpecs() returns specs, or false after showing errors. */
   C.ProductOptions = function (p, init) {
-    var toric = NS.isToric(p);
-    var sphs = NS.sphValues(p.brand);
+    var toric = NS.isToric(p), multifocal = NS.isMultifocal(p);
+    var sphs = NS.sphValues(p.brand, p);
     var st = { same: !toric, R: {}, L: {}, qty: 1 };
     if (init && init.specs) { st.R = Object.assign({}, init.specs.R); st.L = Object.assign({}, init.specs.L); st.same = !toric && JSON.stringify(st.R) === JSON.stringify(st.L); st.qty = init.qty || 1; }
     var root = h('div', { class: 'pdp-options' });
@@ -103,7 +110,7 @@
       blk.appendChild(grid);
       if (toric) {
         var cylBox = h('div', { class: 'power-grid', a: { role: 'group', 'aria-label': t('cyl') } });
-        NS.cylValues().forEach(function (v) {
+        NS.cylValues(p).forEach(function (v) {
           cylBox.appendChild(h('button', { class: 'power-chip', text: v, a: { type: 'button', 'aria-pressed': st[key].cyl === v ? 'true' : 'false', 'data-v': v }, onclick: function () {
             st[key].cyl = v; NS.$$('.power-chip', cylBox).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === v ? 'true' : 'false'); });
           } }));
@@ -114,6 +121,12 @@
         blk.appendChild(h('div', { class: 'opt-label', text: t('cyl'), style: 'margin-top:12px' }));
         blk.appendChild(cylBox);
         blk.appendChild(h('div', { style: 'margin-top:12px' }, ax));
+      }
+      if (multifocal) {
+        var addSel = C.Input({ id: 'add-' + key, label: t('addPower'), tag: 'select', placeholder: t('choose'), options: NS.addValues(p) });
+        if (st[key].add) addSel.input.value = st[key].add;
+        addSel.input.onchange = function () { st[key].add = addSel.input.value; if (st.same) st.L = Object.assign({}, st.R); };
+        blk.appendChild(h('div', { style: 'margin-top:12px' }, addSel));
       }
       return blk;
     }
@@ -127,7 +140,7 @@
       if (st.same) eyesBox.appendChild(eyeBlock(t('rightEye') + ' + ' + t('leftEye'), 'R'));
       else { eyesBox.appendChild(eyeBlock(t('rightEye'), 'R')); eyesBox.appendChild(eyeBlock(t('leftEye'), 'L')); }
     }
-    if (p.power) {
+    if (p.power || toric || multifocal) {
       root.appendChild(h('div', { class: 'opt-label', text: t('pickPower') }));
       renderEyes(); root.appendChild(eyesBox); root.appendChild(err);
     }
@@ -139,9 +152,9 @@
 
     root.qty = function () { return st.qty; };
     root.getSpecs = function () {
-      if (!p.power) return null;
+      if (!p.power && !toric && !multifocal) return null;
       var L = st.same ? st.R : st.L;
-      function ok(s) { return s.sph && (!toric || (s.cyl && s.ax)); }
+      function ok(s) { return s.sph && (!toric || (s.cyl && s.ax)) && (!multifocal || s.add); }
       if (!ok(st.R) || !ok(L)) { err.classList.remove('hidden'); err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
       return { R: Object.assign({}, st.R), L: Object.assign({}, L) };
     };

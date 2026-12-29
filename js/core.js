@@ -2,7 +2,11 @@
 window.NS = { C: {}, P: {} };
 (function (NS) {
   'use strict';
-  var CFG = NS.CFG = window.NASIMI_CONFIG;
+  var CFG = NS.CFG = window.NASIMI_CONFIG || {};
+  NS.waNumber = function () { return String(CFG.whatsappNumber || '').replace(/\D/g, ''); };
+  NS.waDisplay = function () { var d = NS.waNumber(); if (/^20\d{10}$/.test(d)) return '+20 ' + d.slice(2,5) + ' ' + d.slice(5,8) + ' ' + d.slice(8); return d ? '+' + d : ''; };
+  NS.waUrl = function () { return 'https://wa.me/' + NS.waNumber(); };
+  NS.initAnalytics = function () { var id = String(CFG.analyticsId || '').trim(); if (!/^G-[A-Za-z0-9-]+$/.test(id) || NS._analyticsLoaded) return; NS._analyticsLoaded = true; var sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id); document.head.appendChild(sc); window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', id); };
 
   var I18N = NS.I18N = {
     ar: {
@@ -35,19 +39,21 @@ window.NS = { C: {}, P: {} };
       sort: 'ترتيب', sortDefault: 'الافتراضي', sortPriceAsc: 'السعر: الأقل', sortPriceDesc: 'السعر: الأعلى', sortNew: 'الأحدث',
       filter: 'فلتر', filters: 'الفلاتر', apply: 'عرض النتائج', reset: 'إعادة ضبط',
       fBrand: 'الماركة', fColor: 'اللون', fDuration: 'النوع', fPrice: 'السعر', min: 'من', max: 'إلى', allBrands: 'كل الماركات',
-      daily: 'يومية', monthly: 'شهرية', quarterly: 'ربع سنوية',
+      daily: 'يومية', monthly: 'شهرية', quarterly: 'ربع سنوية', yearly: 'سنوية', showMore: 'عرض المزيد',
       addToCart: 'أضف للسلة', choosePower: 'اختر القياس', buyNow: 'اشترِ الآن',
       added: 'تمت إضافة المنتج إلى السلة', viewCart: 'عرض السلة', keepShopping: 'متابعة التسوق',
       cartTitle: 'سلة التسوق', cartEmpty: 'السلة فاضية', cartEmptyD: 'ابدأ بإضافة منتجات من المتجر.',
       total: 'الإجمالي', remove: 'حذف', edit: 'تعديل', qty: 'الكمية',
       cartInvalid: 'أزلنا هذه المنتجات من السلة لأن قياساتها غير مكتملة. أعد إضافتها واختر القياسات الكاملة لكل عين:',
+      cartUnavailable: 'أزلنا هذه المنتجات من السلة لأنها لم تعد متاحة أو سعرها غير صالح:', cartUpdated: 'حدّثنا أسعار أو بيانات هذه المنتجات في السلة حسب أحدث قائمة، راجع الإجمالي قبل التأكيد:',
+      productsTotal: 'إجمالي المنتجات', shippingNote: 'الإجمالي هنا للمنتجات فقط، وتكلفة الشحن تُؤكَّد على واتساب قبل تأكيد الطلب.',
       checkoutTitle: 'بيانات الطلب', phName: 'الاسم', phPhone: 'رقم الموبايل', phGov: 'المحافظة', phAddress: 'العنوان بالتفصيل', phNotes: 'ملاحظات (اختياري)',
       chooseGov: 'اختر المحافظة',
       errName: 'اكتب اسمك', errPhone: 'اكتب رقم موبايل صحيح', errGov: 'اختر المحافظة', errAddress: 'اكتب العنوان',
       confirmOrder: 'تأكيد الطلب عبر واتساب', orderSummary: 'ملخص الطلب',
-      cartNote: 'هيتفتح واتساب برسالة جاهزة بطلبك لتبعتها لنا.',
+      cartNote: 'هيتفتح واتساب برسالة جاهزة بطلبك لتبعتها لنا. الشحن يُؤكَّد على واتساب قبل تأكيد الطلب.',
       rightEye: 'العين اليمنى', leftEye: 'العين اليسرى', sameEye: 'نفس القياس للعينين',
-      sph: 'القياس (SPH)', cyl: 'الأسطوانة (CYL)', ax: 'المحور (AX)', choose: 'اختر', plano: 'بدون قياس (0.00)',
+      sph: 'القياس (SPH)', cyl: 'الأسطوانة (CYL)', ax: 'المحور (AX)', addPower: 'الإضافة (ADD)', choose: 'اختر', plano: 'بدون قياس (0.00)',
       pickPower: 'اختر درجة العدسة',
       choosePowerError: 'من فضلك اختر القياس لكل عين قبل الإضافة للسلة',
       specs: 'المواصفات', spBrand: 'الماركة', spType: 'النوع', spDuration: 'مدة الاستخدام', spColors: 'الألوان', spPower: 'القياسات',
@@ -58,10 +64,14 @@ window.NS = { C: {}, P: {} };
       notFoundTitle: 'المنتج غير موجود', notFoundD: 'ممكن يكون اتشال من المتجر.', backShop: 'الرجوع للمتجر',
       askWa: 'اسألنا على واتساب',
       newBadge: 'جديد', toricBadge: 'Toric',
-      orderIntro: 'مرحباً ناسيمي، أريد تأكيد هذا الطلب:', orderTotal: 'الإجمالي', orderName: 'الاسم:', orderPhone: 'الموبايل:', orderGov: 'المحافظة:', orderAddress: 'العنوان:', orderNotes: 'ملاحظات:',
+      orderIntro: 'مرحباً ناسيمي، أريد تأكيد هذا الطلب:', orderTotal: 'إجمالي المنتجات', orderShipping: 'الشحن: يُؤكَّد على واتساب قبل تأكيد الطلب', orderName: 'الاسم:', orderPhone: 'الموبايل:', orderGov: 'المحافظة:', orderAddress: 'العنوان:', orderNotes: 'ملاحظات:',
       rEye: 'يمين', lEye: 'يسار',
-      colorNames: { Blue: 'أزرق', Green: 'أخضر', Grey: 'رمادي', Hazel: 'عسلي فاتح', Brown: 'بني', Honey: 'عسلي', Olive: 'زيتوني', Turquoise: 'تركوازي', Violet: 'بنفسجي', Pink: 'وردي', Chocolate: 'شوكولاتة', Black: 'أسود', Amber: 'كهرماني', Mint: 'نعناعي', Sky: 'سماوي', Ice: 'ثلجي', Gold: 'ذهبي', Purple: 'أرجواني' },
+      colorNames: { Blue: 'أزرق', Green: 'أخضر', Grey: 'رمادي', Hazel: 'عسلي فاتح', Brown: 'بني', Honey: 'عسلي', Olive: 'زيتوني', Turquoise: 'تركوازي', Violet: 'بنفسجي', Pink: 'وردي', Chocolate: 'شوكولاتة', Black: 'أسود', Amber: 'كهرماني', Mint: 'نعناعي', Sky: 'سماوي', Ice: 'ثلجي', Gold: 'ذهبي', Purple: 'أرجواني', Aqua: 'أكوا', White: 'أبيض', Yellow: 'أصفر' },
       govs: ['القاهرة','الجيزة','الإسكندرية','الدقهلية','البحيرة','الفيوم','الغربية','الإسماعيلية','المنوفية','المنيا','القليوبية','الوادي الجديد','السويس','أسوان','أسيوط','بني سويف','بورسعيد','دمياط','الشرقية','جنوب سيناء','كفر الشيخ','مطروح','الأقصر','قنا','شمال سيناء','سوهاج','البحر الأحمر'],
+      policyShipping: 'الشحن والتوصيل', policyReturns: 'الاسترجاع والاستبدال', policyPrivacy: 'الخصوصية',
+      policyShippingBody: 'تكلفة الشحن وموعد التوصيل يُؤكَّدان معك على واتساب قبل تأكيد الطلب، لأن التكلفة قد تختلف حسب المحافظة والعنوان.\nالإجمالي الظاهر في السلة هو إجمالي المنتجات فقط، ولا يُعتبر الطلب مؤكدًا قبل اتفاقنا معك على الشحن والتفاصيل النهائية على واتساب.',
+      policyReturnsBody: 'لو وصلك منتج تالف أو مختلف عن طلبك، تواصل معنا على واتساب بصور المنتج وتفاصيل الطلب وسنراجع الحالة معك.\nشروط الاسترجاع أو الاستبدال النهائية تُؤكَّد معك على واتساب قبل تأكيد الطلب، خصوصًا لأن العدسات منتج صحي وحساس.',
+      policyPrivacyBody: 'الموقع لا يطلب إنشاء حساب. بيانات الطلب التي تكتبها تُرسل إلينا فقط عندما تؤكد الطلب على واتساب.\nقد يحفظ متصفحك سلتك وبيانات التواصل التي كتبتها على جهازك لتسهيل طلبك التالي، ويمكنك حذفها بمسح بيانات المتصفح. لا نبيع بياناتك.',
       metaHome: 'ناسيمي | NASIMI - عدسات لاصقة طبية وملونة ومحاليل في مصر',
       metaHomeD: 'ناسيمي: عدسات لاصقة طبية وملونة ومحاليل من أفضل الماركات العالمية. اختار قياسك وأكمل طلبك على واتساب.'
     },
@@ -95,19 +105,21 @@ window.NS = { C: {}, P: {} };
       sort: 'Sort', sortDefault: 'Default', sortPriceAsc: 'Price: low to high', sortPriceDesc: 'Price: high to low', sortNew: 'Newest',
       filter: 'Filter', filters: 'Filters', apply: 'Show results', reset: 'Reset',
       fBrand: 'Brand', fColor: 'Color', fDuration: 'Type', fPrice: 'Price', min: 'Min', max: 'Max', allBrands: 'All brands',
-      daily: 'Daily', monthly: 'Monthly', quarterly: 'Quarterly',
+      daily: 'Daily', monthly: 'Monthly', quarterly: 'Quarterly', yearly: 'Yearly', showMore: 'Show more',
       addToCart: 'Add to cart', choosePower: 'Choose power', buyNow: 'Buy now',
       added: 'Added to cart', viewCart: 'View cart', keepShopping: 'Keep shopping',
       cartTitle: 'Shopping Cart', cartEmpty: 'Your cart is empty', cartEmptyD: 'Start by adding products from the store.',
       total: 'Total', remove: 'Remove', edit: 'Edit', qty: 'Qty',
       cartInvalid: 'We removed these items because their lens powers were incomplete. Please add them again and choose the full powers for each eye:',
+      cartUnavailable: 'We removed these items because they are no longer available or their price is invalid:', cartUpdated: 'We updated prices or details for these cart items from the latest catalog. Please review the total before confirming:',
+      productsTotal: 'Products total', shippingNote: 'This total is for products only. Shipping is confirmed on WhatsApp before the order is confirmed.',
       checkoutTitle: 'Order details', phName: 'Name', phPhone: 'Mobile number', phGov: 'Governorate', phAddress: 'Full address', phNotes: 'Notes (optional)',
       chooseGov: 'Choose governorate',
       errName: 'Enter your name', errPhone: 'Enter a valid mobile number', errGov: 'Choose a governorate', errAddress: 'Enter your address',
       confirmOrder: 'Confirm order on WhatsApp', orderSummary: 'Order summary',
-      cartNote: 'WhatsApp will open with a ready message of your order to send to us.',
+      cartNote: 'WhatsApp will open with a ready message of your order to send to us. Shipping is confirmed on WhatsApp before the order is confirmed.',
       rightEye: 'Right eye', leftEye: 'Left eye', sameEye: 'Same power for both eyes',
-      sph: 'Power (SPH)', cyl: 'Cylinder (CYL)', ax: 'Axis (AX)', choose: 'Select', plano: 'Plano (0.00)',
+      sph: 'Power (SPH)', cyl: 'Cylinder (CYL)', ax: 'Axis (AX)', addPower: 'Addition (ADD)', choose: 'Select', plano: 'Plano (0.00)',
       pickPower: 'Choose your lens power',
       choosePowerError: 'Please choose a power for each eye before adding to cart',
       specs: 'Specifications', spBrand: 'Brand', spType: 'Type', spDuration: 'Wear duration', spColors: 'Colors', spPower: 'Powers',
@@ -118,16 +130,20 @@ window.NS = { C: {}, P: {} };
       notFoundTitle: 'Product not found', notFoundD: 'It may have been removed from the store.', backShop: 'Back to the store',
       askWa: 'Ask us on WhatsApp',
       newBadge: 'New', toricBadge: 'Toric',
-      orderIntro: 'Hello Nasimi, I would like to confirm this order:', orderTotal: 'Total', orderName: 'Name:', orderPhone: 'Mobile:', orderGov: 'Governorate:', orderAddress: 'Address:', orderNotes: 'Notes:',
+      orderIntro: 'Hello Nasimi, I would like to confirm this order:', orderTotal: 'Products total', orderShipping: 'Shipping: to be confirmed on WhatsApp before order confirmation', orderName: 'Name:', orderPhone: 'Mobile:', orderGov: 'Governorate:', orderAddress: 'Address:', orderNotes: 'Notes:',
       rEye: 'R', lEye: 'L',
-      colorNames: { Blue: 'Blue', Green: 'Green', Grey: 'Grey', Hazel: 'Hazel', Brown: 'Brown', Honey: 'Honey', Olive: 'Olive', Turquoise: 'Turquoise', Violet: 'Violet', Pink: 'Pink', Chocolate: 'Chocolate', Black: 'Black', Amber: 'Amber', Mint: 'Mint', Sky: 'Sky', Ice: 'Ice', Gold: 'Gold', Purple: 'Purple' },
+      colorNames: { Blue: 'Blue', Green: 'Green', Grey: 'Grey', Hazel: 'Hazel', Brown: 'Brown', Honey: 'Honey', Olive: 'Olive', Turquoise: 'Turquoise', Violet: 'Violet', Pink: 'Pink', Chocolate: 'Chocolate', Black: 'Black', Amber: 'Amber', Mint: 'Mint', Sky: 'Sky', Ice: 'Ice', Gold: 'Gold', Purple: 'Purple', Aqua: 'Aqua', White: 'White', Yellow: 'Yellow' },
       govs: ['Cairo','Giza','Alexandria','Dakahlia','Beheira','Fayoum','Gharbia','Ismailia','Monufia','Minya','Qalyubia','New Valley','Suez','Aswan','Asyut','Beni Suef','Port Said','Damietta','Sharqia','South Sinai','Kafr El Sheikh','Matrouh','Luxor','Qena','North Sinai','Sohag','Red Sea'],
+      policyShipping: 'Shipping & Delivery', policyReturns: 'Returns & Exchange', policyPrivacy: 'Privacy',
+      policyShippingBody: 'Shipping cost and delivery timing are confirmed with you on WhatsApp before the order is confirmed, as cost may vary by governorate and address.\nThe cart total is the products total only, and an order is not confirmed until we agree the shipping and final details with you on WhatsApp.',
+      policyReturnsBody: 'If you receive a damaged item or an item different from your order, contact us on WhatsApp with photos and your order details and we will review the case with you.\nFinal return or exchange terms are confirmed with you on WhatsApp before the order is confirmed, especially as contact lenses are a sensitive health product.',
+      policyPrivacyBody: 'This site does not ask you to create an account. Order details you type are sent to us only when you confirm the order on WhatsApp.\nYour browser may save your cart and the contact details you typed on your device to make your next order easier; you can remove them by clearing browser data. We do not sell your data.',
       metaHome: 'NASIMI | ناسيمي - Clear and colored contact lenses and solutions in Egypt',
       metaHomeD: 'NASIMI: clear and colored contact lenses and solutions from the best international brands. Choose your power and complete your order on WhatsApp.'
     }
   };
 
-  var COLOR_HEX = NS.COLOR_HEX = { Blue: '#4a7bd0', Green: '#4f9a5a', Grey: '#9a9fa6', Hazel: '#a98a4f', Brown: '#6b4426', Honey: '#c9922e', Olive: '#7a7a3a', Turquoise: '#2fb5b0', Violet: '#8a5fc4', Pink: '#e48fb0', Chocolate: '#4a2c1a', Black: '#222222', Amber: '#c27a1a', Mint: '#98d8b8', Sky: '#8fc7ee', Ice: '#cfe6f2', Gold: '#d4af37', Purple: '#6b2f8f' };
+  var COLOR_HEX = NS.COLOR_HEX = { Blue: '#4a7bd0', Green: '#4f9a5a', Grey: '#9a9fa6', Hazel: '#a98a4f', Brown: '#6b4426', Honey: '#c9922e', Olive: '#7a7a3a', Turquoise: '#2fb5b0', Violet: '#8a5fc4', Pink: '#e48fb0', Chocolate: '#4a2c1a', Black: '#222222', Amber: '#c27a1a', Mint: '#98d8b8', Sky: '#8fc7ee', Ice: '#cfe6f2', Gold: '#d4af37', Purple: '#6b2f8f', Aqua: '#37b8c4', White: '#f4f4f4', Yellow: '#e8c832' };
   NS.COLOR_ORDER = Object.keys(COLOR_HEX);
 
   var urlLang = new URLSearchParams(location.search).get('lang');
@@ -190,25 +206,35 @@ window.NS = { C: {}, P: {} };
     var n = Number(p); if (!isFinite(n) || p === null) return '';
     return (n % 1 === 0 ? n.toLocaleString('en-US') : n.toFixed(2)) + ' ' + NS.t('egp');
   };
-  NS.isToric = function (p) { return /toric/i.test(p.title); };
+  NS.isToric = function (p) { if (!p) return false; if (typeof p.toric === 'boolean') return p.toric; return /toric/i.test(p.title || ''); };
+  NS.isMultifocal = function (p) { if (!p) return false; if (typeof p.multifocal === 'boolean') return p.multifocal; return /multi[\s-]*focal/i.test(p.title || ''); };
   NS.isAccessory = function (p) {
-    return p.category === 'Solutions & Accessories' && (p.brand.toLowerCase() === 'accessories' || /box|case|holder|tweezers/i.test(p.title));
+    return p.category === 'Solutions & Accessories' && ((p.brand || '').toLowerCase() === 'accessories' || /box|case|holder|tweezers/i.test(p.title || ''));
   };
   NS.typeKey = function (p) { return p.category === 'Colored Lenses' ? 'colored' : p.category === 'Clear Lenses' ? 'clear' : NS.isAccessory(p) ? 'accessories' : 'solutions'; };
 
-  /* Per-brand sphere range: [maxPlus, maxMinus]. Default +6.00 to -10.00. */
+  /* Per-brand sphere range: [maxPlus, maxMinus]. Default +6.00 to -10.00.
+     Optional per-product sheet fields sph_max / sph_min / sph_step override it. */
   var SPH_RANGE = { 'MYLENS': [0, 8] };
-  NS.sphValues = function (brand) {
-    var rg = SPH_RANGE[brand] || [6, 10], vals = ['0.00'], d, m;
-    for (d = 0.5; d <= rg[0] + 0.001; d += 0.25) vals.push('+' + d.toFixed(2));
-    for (m = 0.5; m <= rg[1] + 0.001; m += 0.25) vals.push('-' + m.toFixed(2));
+  NS.sphValues = function (brand, product) {
+    var rg = SPH_RANGE[brand] || [6, 10], step = 0.25;
+    if (product) {
+      if (isFinite(product.sphMax)) rg = [Math.max(0, product.sphMax), rg[1]];
+      if (isFinite(product.sphMin)) rg = [rg[0], Math.max(0, Math.abs(product.sphMin))];
+      if (isFinite(product.sphStep) && product.sphStep > 0) step = product.sphStep;
+    }
+    var vals = ['0.00'], d;
+    for (d = 0.5; d <= rg[0] + 0.001; d += step) vals.push('+' + d.toFixed(2));
+    for (d = 0.5; d <= rg[1] + 0.001; d += step) vals.push('-' + d.toFixed(2));
     return vals;
   };
-  NS.cylValues = function () { return ['-0.75', '-1.25', '-1.75', '-2.25']; };
+  NS.cylValues = function (product) { return (product && product.cylValues && product.cylValues.length) ? product.cylValues : ['-0.75', '-1.25', '-1.75', '-2.25']; };
+  NS.addValues = function (product) { return (product && product.addValues && product.addValues.length) ? product.addValues : ['+0.75', '+1.00', '+1.25', '+1.50', '+1.75', '+2.00', '+2.25', '+2.50']; };
   NS.axValues = function () { var v = [], a; for (a = 10; a <= 180; a += 10) v.push(String(a)); return v; };
 
   /* ---------- catalog ---------- */
   function parseCsv(text) {
+    text = String(text || '').replace(/^\uFEFF/, '');
     var rows = [], row = [], cur = '', inQ = false, i, c;
     for (i = 0; i < text.length; i++) {
       c = text[i];
@@ -218,30 +244,99 @@ window.NS = { C: {}, P: {} };
       else if (c === '\n' || c === '\r') {
         if (c === '\r' && text[i + 1] === '\n') i++;
         row.push(cur); cur = '';
-        if (row.length > 1 || row[0] !== '') rows.push(row);
+        if (row.length > 1 || row[0].trim() !== '') rows.push(row);
         row = [];
       } else cur += c;
     }
-    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
-    var head = rows.shift().map(function (x) { return x.trim().toLowerCase(); });
+    if (cur !== '' || row.length) { row.push(cur); if (row.length > 1 || row[0].trim() !== '') rows.push(row); }
+    if (!rows.length) return [];
+    var head = rows.shift().map(function (x) { return x.trim().toLowerCase().replace(/[\s-]+/g, '_'); });
     return rows.map(function (r) { var o = {}; head.forEach(function (k, ix) { o[k] = (r[ix] || '').trim(); }); return o; });
   }
-  function truthy(v) { return v === true || v === 'yes' || v === 'TRUE' || v === 'true' || v === '1'; }
+  function clean(v) { return String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' '); }
+  function truthy(v) {
+    if (v === true) return true;
+    return /^(yes|y|true|1|in[ _-]?stock|available|نعم)$/i.test(clean(v));
+  }
+  function boolField(v) { return clean(v) === '' ? undefined : truthy(v); }
+  function numField(v) { var n = parseFloat(clean(v).replace(/,/g, '')); return isFinite(n) ? n : undefined; }
+  function listField(v) { return clean(v) ? String(v).split('|').map(function (x) { return x.trim(); }).filter(Boolean) : []; }
+  function normCategory(v) {
+    var c = clean(v), l = c.toLowerCase();
+    if (!c) return 'Colored Lenses';
+    if (/color|colour/.test(l)) return 'Colored Lenses';
+    if (/clear|medical|transparent/.test(l)) return 'Clear Lenses';
+    if (/solution|accessor/.test(l)) return 'Solutions & Accessories';
+    return c;
+  }
+  function normDuration(v, title) {
+    var d = clean(v), l = d.toLowerCase(), t = ' ' + String(title || '').toLowerCase() + ' ';
+    function from(x) {
+      if (/^(1[ _-]?day|daily|day)$/.test(x) || /\b1[ -]?day\b|\bdaily\b/.test(x)) return '1 Day';
+      if (/quarter|3[ _-]?month/.test(x)) return 'Quarterly';
+      if (/year|annual/.test(x)) return 'Yearly';
+      if (/month/.test(x)) return 'Monthly';
+      return '';
+    }
+    return from(l) || (d ? d : from(t));
+  }
+  function normColor(v) {
+    var c = clean(v).toLowerCase();
+    if (c === 'gray') c = 'grey';
+    return c ? c.charAt(0).toUpperCase() + c.slice(1) : '';
+  }
+  function inferColors(title) {
+    var found = [], t = ' ' + String(title || '') + ' ';
+    Object.keys(COLOR_HEX).concat(['Gray']).forEach(function (name) {
+      if (new RegExp('\\b' + name + '\\b', 'i').test(t)) { var n = normColor(name); if (found.indexOf(n) < 0) found.push(n); }
+    });
+    return found;
+  }
+  function safeImage(u) { return /^(https?:\/\/|\.?\/|images\/|monogram\.svg)/i.test(u) && !/^(javascript|data|vbscript):/i.test(u); }
   function normalize(raw, idx) {
+    raw = raw || {};
+    var id = clean(raw.id), title = clean(raw.title);
+    var price = numField(raw.price);
+    if (!id || !title || !(price > 0)) return null;
     var imgs = [];
     ['image', 'image2', 'image3', 'image4', 'image5', 'image6'].forEach(function (k) {
-      String(raw[k] || '').split('|').forEach(function (u) { u = u.trim(); if (u) imgs.push(u); });
+      listField(raw[k]).forEach(function (u) { if (safeImage(u) && imgs.indexOf(u) < 0) imgs.push(u); });
     });
-    if (!imgs.length) imgs = ((CFG.productImages || {})[String(raw.id)] || []).slice();
-    return {
-      id: raw.id, idx: idx, title: raw.title, brand: raw.brand || 'Other',
-      category: raw.category || 'Colored Lenses',
-      price: parseFloat(raw.price) || null,
-      colors: raw.colors ? raw.colors.split('|').filter(Boolean) : [],
-      duration: raw.duration || '', power: truthy(raw.power), image: imgs[0] || '', images: imgs,
-      stock: raw.stock === undefined || raw.stock === '' ? true : truthy(raw.stock)
+    if (!imgs.length) imgs = ((CFG.productImages || {})[id] || []).slice();
+    var colors = [];
+    String(raw.colors || '').split(/[|,]/).forEach(function (c) { var n = normColor(c); if (n && colors.indexOf(n) < 0) colors.push(n); });
+    if (!colors.length) colors = inferColors(title);
+    var toric = boolField(raw.toric), multifocal = boolField(raw.multifocal !== undefined ? raw.multifocal : raw.multi_focal);
+    var p = {
+      id: id, idx: idx, title: title, brand: clean(raw.brand) || 'Other',
+      category: normCategory(raw.category), price: price, colors: colors,
+      duration: normDuration(raw.duration, title),
+      power: boolField(raw.power) === true || toric === true || multifocal === true,
+      image: imgs[0] || '', images: imgs,
+      stock: clean(raw.stock) === '' ? true : truthy(raw.stock),
+      rating: numField(raw.rating)
     };
+    if (toric !== undefined) p.toric = toric;
+    if (multifocal !== undefined) p.multifocal = multifocal;
+    var sphMax = numField(raw.sph_max), sphMin = numField(raw.sph_min), sphStep = numField(raw.sph_step);
+    if (sphMax !== undefined) p.sphMax = sphMax;
+    if (sphMin !== undefined) p.sphMin = sphMin;
+    if (sphStep !== undefined) p.sphStep = sphStep;
+    var cyl = listField(raw.cyl_values), add = listField(raw.add_values);
+    if (cyl.length) p.cylValues = cyl;
+    if (add.length) p.addValues = add;
+    return p;
   }
+  function toList(txt) {
+    var seen = {}, out = [];
+    parseCsv(txt).forEach(function (raw, i) {
+      var p = normalize(raw, i);
+      if (p && !seen[p.id]) { seen[p.id] = 1; out.push(p); }
+    });
+    if (!out.length) throw new Error('empty');
+    return out;
+  }
+  NS._test = { parseCsv: parseCsv, normalize: normalize, truthy: truthy, toList: toList };
   var CACHE_KEY = 'nasimi_products_v1';
   function fetchText(url, ms) {
     return new Promise(function (resolve, reject) {
@@ -251,7 +346,6 @@ window.NS = { C: {}, P: {} };
         .catch(function (e) { if (!done) { done = true; clearTimeout(timer); reject(e); } });
     });
   }
-  function toList(txt) { var l = parseCsv(txt).map(normalize); if (!l.length) throw new Error('empty'); return l; }
   NS.loadProducts = function () {
     var sheet = CFG.sheetCsvUrl ? fetchText(CFG.sheetCsvUrl, 8000).then(function (txt) { var l = toList(txt); try { localStorage.setItem(CACHE_KEY, txt); } catch (e) {} return l; }) : Promise.reject(new Error('no sheet'));
     return sheet.catch(function () {

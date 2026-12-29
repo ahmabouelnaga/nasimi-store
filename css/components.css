@@ -97,3 +97,8 @@ textarea.input { padding: var(--s3) var(--s4); min-height: 76px; resize: vertica
 .state .ic { width: 44px; height: 44px; color: var(--c-secondary); }
 
 @media (max-width: 860px) { body.has-cartbar .toast-wrap { bottom: 76px; } }
+
+/* Product placeholder (no photo yet) */
+.pcard-placeholder { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding: var(--s3); }
+.pcard-placeholder-brand { font-size: var(--t-caption); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c-secondary-dark); opacity: .85; }
+.show-more { display: flex; justify-content: center; padding: var(--s5) 0 var(--s3); }
