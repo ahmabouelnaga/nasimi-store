@@ -21,6 +21,13 @@ window.NASIMI_CONFIG = {
     tiktok: ''
   },
 
+  // Owner-confirmed price corrections by product id, applied over the Sheet
+  // price. Remove an entry once the Sheet itself is corrected.
+  // 67 Bella - Elite - Sandy Grey: Sheet said 7750, owner confirmed 1550 (2026-12-30).
+  priceOverrides: {
+    '67': 1550
+  },
+
   // Built-in photos by product id. A photo typed in the Sheet (columns image, image2 ... image6,
   // or several links in 'image' separated by |) takes priority over these.
   productImages: {

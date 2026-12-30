@@ -33,6 +33,7 @@ function loadStore(cartSeed) {
     whatsappNumber: '201500059484',
     sheetCsvUrl: '',
     productImages: { 7: ['images/bl/slmf-1.svg'] },
+    priceOverrides: { 67: 1550 },
     currency: 'EGP',
   };
   vm.createContext(sandbox);
@@ -80,6 +81,11 @@ test('normalize: Gray -> Grey, yearly duration, config photo fallback', () => {
   assert.strictEqual(p.duration, 'Yearly');
   assert.strictEqual(p.image, 'images/bl/slmf-1.svg');
   assert.strictEqual(NS.isMultifocal(p), true);
+});
+
+test('normalize: owner-confirmed price override wins over sheet price', () => {
+  const p = normalize({ id: '67', title: 'Bella - Elite - Sandy Grey', brand: 'Bella', category: 'Colored Lenses', price: '7750', stock: 'yes' }, 0);
+  assert.strictEqual(p.price, 1550);
 });
 
 test('normalize: invalid rows are dropped, unsafe image URLs rejected', () => {

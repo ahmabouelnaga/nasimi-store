@@ -297,6 +297,8 @@ window.NS = { C: {}, P: {} };
     raw = raw || {};
     var id = clean(raw.id), title = clean(raw.title);
     var price = numField(raw.price);
+    var priceOverride = numField((CFG.priceOverrides || {})[id]);
+    if (priceOverride > 0) price = priceOverride;
     if (!id || !title || !(price > 0)) return null;
     var imgs = [];
     ['image', 'image2', 'image3', 'image4', 'image5', 'image6'].forEach(function (k) {
