@@ -5,7 +5,7 @@ lens retailers, for product identification in the Nasimi store. Supplier-provide
 remain preferable; replace any entry by putting a photo URL in the Google Sheet
 (image column), which always takes priority over these built-in photos.
 
-Integrated: 221 photos. Existing embedded photos (ids 7-17) preserved and not listed here.
+Integrated: 299 photos (221 in wave 1, 78 in wave 2 — Clear Vision colored, Dahab, Lydia, Luminous, Magic Color, TRI-KOLOR, Le Rêve, Lorans). Existing embedded photos (ids 7-17) preserved and not listed here.
 
 | id | product | source | source page |
 |---|---|---|---|
@@ -126,6 +126,39 @@ Integrated: 221 photos. Existing embedded photos (ids 7-17) preserved and not li
 | 131 | CELENA-REAL SHADE | ewink.shop | https://ewink.shop/product-category/colored-lenses/celena/ |
 | 132 | CELENA-SMOKEY GREY | beta.adasat.online | https://beta.adasat.online/kw-en/product-details/colored-lenses/celena-lenses/natural/smokey-grey |
 | 133 | CELENA-WALNUT BROWN | my-lenses.com | https://my-lenses.com/product/celena-shadidd-walnut-brown/ |
+| 134 | Clear Vision - Blue | Lenzy Egypt (lenzy.co) | https://lenzy.co/collections/clear-vision-colored/products/clear-vision-blue |
+| 135 | Clear Vision - Brown | My Lenses Egy (mylensesegy.com) | https://mylensesegy.com/shop/clear-vision-brown/ |
+| 136 | Clear Vision - Emma Gray | Lenzy Egypt (lenzy.co) | https://lenzy.co/products/clear-vision-emma-gray?pr_prod_strat=e5_desc&pr_rec_id=154acc732&pr_rec_pid=6161279647906&pr_ref_pid=6161323393186&pr_request_id=15a0e8ec-9e24-4268-97bf-874722cd26a7-1796927833&pr_seq=uniform |
+| 137 | Clear Vision - Galaxy Gray | Lenzy Egypt (lenzy.co) | https://lenzy.co/products/clear-vision-galaxy-gray?pr_prod_strat=e5_desc&pr_rec_id=db2101d68&pr_rec_pid=6007561748642&pr_ref_pid=6161688952994&pr_request_id=bf762db1-3039-4261-893c-cda529027f27-1797427848&pr_seq=uniform |
+| 138 | Clear Vision - Golden Yellow | Lenzy Egypt (lenzy.co) | https://lenzy.co/products/clear-vision-golden-yellow?pr_prod_strat=e5_desc&pr_rec_id=534252194&pr_rec_pid=6161295442082&pr_ref_pid=6007559651490&pr_request_id=bc3eee0c-b576-4c60-a964-9f8fd36b49c6-1796926660&pr_seq=uniform |
+| 139 | Clear Vision - Gray 3T | Lenzy Egypt (lenzy.co) | https://lenzy.co/collections/colored-lenses/products/clear-vision-gray-3-t |
+| 140 | Clear Vision - Green 3T | Lenzy Egypt (lenzy.co) | https://lenzy.co/products/clear-vision-green-3-t?pr_prod_strat=e5_desc&pr_rec_id=c701bbcbc&pr_rec_pid=6161286693026&pr_ref_pid=6161314414754&pr_request_id=8de02c61-df4c-408c-9717-3d721c18cd5d-1796926911&pr_seq=uniform |
+| 141 | Clear Vision - Hazel | Lenzy Egypt (lenzy.co) | https://lenzy.co/products/clear-vision-hazel?pr_prod_strat=e5_desc&pr_rec_id=77cc562ff&pr_rec_pid=6161305469090&pr_ref_pid=6161281777826&pr_request_id=3d41609b-27d6-4929-993e-d269e175aaf2-1796369287&pr_seq=uniform |
+| 142 | Clear Vision - Jewel Brown | My Lenses Egy (mylensesegy.com) | https://mylensesegy.com/shop/clear-vision-jewel-brown/ |
+| 143 | Clear Vision - Marin | Lenzy Egypt (lenzy.co) | https://lenzy.co/collections/grey/products/clear-vision-marine |
+| 144 | Clear Vision - Misty Gray | Lenzy Egypt (lenzy.co) | https://lenzy.co/products/clear-vision-misty-gray?pr_prod_strat=e5_desc&pr_rec_id=317d95bdb&pr_rec_pid=6161323393186&pr_ref_pid=6161281777826&pr_request_id=52aee882-2a54-405e-ab18-3f36c4968669-1796915114&pr_seq=uniform |
+| 145 | Clear Vision - Ocean Gray | Ghazaly Lenses Egypt (ghazalyeg.com) | https://ghazalyeg.com/en/collections/clear-vision-colored/products/clear-vision-ocean-gray |
+| 146 | Clear Vision - Pistachio | Lenzy Egypt (lenzy.co) | https://lenzy.co/products/clear-vision-pistachio |
+| 147 | Clear Vision - Pure Hazel | Lenzy Egypt (lenzy.co) | https://lenzy.co/collections/colored-lenses/products/clear-vision-pure-hazel-1 |
+| 148 | Clear Vision - Rachel Gray | Ghazaly Lenses Egypt (ghazalyeg.com) | https://ghazalyeg.com/en/collections/clear-vision-colored/products/clear-vision-rachel-gray |
+| 149 | Clear Vision - Selena Gray | Lenzy Egypt (lenzy.co) | https://lenzy.co/products/clear-vision-selena-gray?pr_prod_strat=e5_desc&pr_rec_id=753846675&pr_rec_pid=6161330274466&pr_ref_pid=6007561748642&pr_request_id=cbe2aa86-a84c-429a-97c5-139d057d76ed-1796225022&pr_seq=uniform |
+| 150 | Clear Vision - Sunset | Lenzy Egypt (lenzy.co) | https://lenzy.co/products/clear-vision-sunset?pr_prod_strat=e5_desc&pr_rec_id=a375e62dc&pr_rec_pid=6007558111394&pr_ref_pid=6007556112546&pr_request_id=91264ff1-deac-4c12-8233-e63ce085b91b-1796475615&pr_seq=uniform |
+| 151 | Clear Vision - True Sapphire | My Lenses Egy (mylensesegy.com) | https://mylensesegy.com/shop/clear-vision-true-sapphire/ |
+| 152 | Dahab - Argan | My Lenses Egy | https://mylensesegy.com/ar/shop/dahab-argan/ |
+| 153 | Dahab - Blue | My Lenses Egy | https://mylensesegy.com/shop/dahab-blue/ |
+| 154 | Dahab - Cat Eye | My Lenses Egy | https://mylensesegy.com/ar/shop/dahab-cat-eye/ |
+| 155 | Dahab - Gray | My Lenses Egy | https://mylensesegy.com/ar/shop/dahab-grey/ |
+| 156 | Dahab - Green | My Lenses Egy | https://mylensesegy.com/ar/shop/dahab-green/ |
+| 157 | Dahab - Hazel | Lenstore UAE | https://lenstore.ae/en/dahab-natural-hazel.html?srsltid=AfmBOop7gHPqbaYirz_btgym3gAvp7mjhaX5ntEWLPzI |
+| 158 | Dahab - Honey | My Lenses Egy | https://mylensesegy.com/ar/shop/dahab-honey/ |
+| 159 | Dahab - Kaf | Dahab Lenses UAE (dahablenses.ae) | https://dahablenses.ae/products/dahab-daily-kaf-5-pair?variant=54384564011299 |
+| 160 | Dahab - Lumirere Blue | My Lenses Egy | https://mylensesegy.com/ar/shop/dahab-lumirere-blue-daily/ |
+| 161 | Dahab - Lumirere Gray | My Lenses Egy | https://mylensesegy.com/ar/shop/dahab-lumirere-gray/ |
+| 162 | Dahab - Lumirere Hazel | My Lenses Egy | https://mylensesegy.com/ar/shop/dahab-lumirere-hazel/ |
+| 163 | Dahab - Olive | My Lenses Egy | https://mylensesegy.com/ar/shop/dahab-olive/ |
+| 164 | Dahab - Sky | My Lenses Egy | https://mylensesegy.com/ar/shop/dahab-sky/ |
+| 165 | Dahab - Smokey | My Lenses Egy | https://mylensesegy.com/ar/shop/page/4/?per_row=6&shop_view=grid&s=+3&post_type=product&per_page=12&add-to-cart=23072 |
+| 166 | Dahab - Solitaire | My Lenses Egy | https://mylensesegy.com/ar/shop/page/4/?per_row=6&shop_view=grid&s=+3&post_type=product&per_page=12&add-to-cart=23316 |
 | 167 | Attitude Collection - 1 DAY  - Irresistible Blue | Desio official store (desiolens.com) | https://desiolens.com/products/irresistible-blue-one-day |
 | 168 | Attitude Collection - 1 DAY - Charming Green | Desio official store (desiolens.com) | https://desiolens.com/products/charming-green-one-day |
 | 169 | Attitude Collection - 1 DAY - Precious Grey | Desio official store (desiolens.com) | https://desiolens.com/products/precious-grey-one-day |
@@ -202,6 +235,43 @@ Integrated: 221 photos. Existing embedded photos (ids 7-17) preserved and not li
 | 240 | Lazord - Pure Gray | Lenzy | https://lenzy.co/ar/collections/lazord-1-day-1/products/lazord-pure-gray |
 | 241 | Lazord - Smoke Gray | Lenzy | https://lenzy.co/products/lazord-smokey-gray?pr_prod_strat=e5_desc&pr_rec_id=ea5e553af&pr_rec_pid=6001095245986&pr_ref_pid=6001096032418&pr_request_id=72639739-97bb-42f4-8802-c7501cc4ace3-1796179377&pr_seq=uniform |
 | 242 | Lazord - White Smoke | Lenzy | https://lenzy.co/collections/grey/products/lazord-white-smoke |
+| 243 | Le Rêve - Gray | Adasat | https://adasat.com/collections/le-reve/products/le-reve-gray |
+| 244 | Le Rêve - Aloe Blue | Adasat | https://adasat.com/ar/products/le-reve-aloe-blue |
+| 245 | Le Rêve - Aloe Gray | Adasat | https://adasat.com/products/le-reve-aloe-gray |
+| 246 | Le Rêve - Pixie Brown | Adasat | https://adasat.com/ar/products/le-reve-pixi-brown |
+| 247 | Lorans - Kadet Blue | ewink.shop (Egypt) | https://ewink.shop/ar/product-category/colored-lenses/page/2/?filter_brand=magic-color%2Cnaturel%2Clorans%2Clazord&query_type_brand=or |
+| 248 | Lorans - Kadet Gray | Armella Egypt | https://armellaegypt.com/ |
+| 249 | Lorans - Kadet Latte | Cezma (Lorans store) | https://cezma.com/products/store/337342/عدسات-لورانس |
+| 250 | Luminous - Blue | EyeCare EG (Egypt) | https://www.eyecareeg.com/product/luminous-blue-yearly-contact-lenses |
+| 251 | Luminous - Crystal | Adasat | https://adasat.com/collections/bts |
+| 252 | Luminous - Dazzling Green | EyeCare EG (Egypt) | https://www.eyecareeg.com/product/luminous-dazzling-green-yearly-contact-lenses |
+| 253 | Luminous - Gray | Jumia Egypt | https://www.jumia.com.eg/luminous-gray-soft-contact-lenses-comfort-and-style-24406921.html |
+| 254 | Luminous - Green | EyeCare EG (Egypt) | https://www.eyecareeg.com/product/luminous-green-yearly-contact-lenses |
+| 255 | Luminous - Hazel | Adasat | https://adasat.com/ar/products/luminous-contact-lens-yearly-lazord-limited |
+| 256 | Luminous - Latin Brown | BeautyFac (Salla) | https://beautyfac.com/%D8%B9%D8%AF%D8%B3%D8%A7%D8%AA-%D9%84%D9%88%D9%85%D9%8A%D9%86%D9%88%D8%B3-%D9%84%D8%A7%D8%AA%D9%8A%D9%86-%D8%A8%D8%B1%D8%A7%D9%88%D9%86-latin-brwon/p22771825 |
+| 257 | Luminous - Latin Gray | Adasat | https://adasat.com/ar/products/luminous-contact-lens-yearly-lazord-limited |
+| 258 | Luminous - Lazord | Luminous Morocco (luminous.ma) | https://luminous.ma/ar/product/luminous-lazord/ |
+| 259 | Luminous - Lemon | Adasat | https://adasat.com/products/luminous-contact-lens-3months |
+| 260 | Lydia - Almond Green | Lenzy Egypt | https://lenzy.co/collections/lydia/products/copy-of-lydia-cappuccino |
+| 261 | Lydia - Bleu Paradise | See Light Optics | https://seelightoptics.com/product/lydia-blue-paradise-contact-lenses/ |
+| 262 | Lydia - Cappuccino | eWink Egypt | https://ewink.shop/product/lydia-cappuccino/ |
+| 263 | Lydia - Eden Blue | Lenzy Egypt | https://lenzy.co/products/copy-of-lydia-almond-green |
+| 264 | Lydia - Green Jad | My Lenses Egy | https://mylensesegy.com/shop/lydia-green-jad-2/ |
+| 265 | Lydia - Grey Paris | HV Optics (Happy Vision) | https://hvoptics.com/products/hv-173 |
+| 266 | Lydia - Grey Pearl | My Lenses Egy | https://mylensesegy.com/ar/shop/lydia-gris-perle/ |
+| 267 | Lydia - Hazel | HV Optics (Happy Vision) | https://hvoptics.com/products/hv-167 |
+| 268 | Lydia - Ocean Grey | Lenzy Egypt | https://lenzy.co/collections/lydia/products/copy-of-lydia-smokey-grey |
+| 269 | Lydia - Smokey Grey | Lenzy Egypt | https://lenzy.co/products/copy-of-lydia-eden-blue-1 |
+| 270 | Lydia - Vert Amazone | eWink Egypt | https://ewink.shop/product/lydia-vert-amazone/ |
+| 271 | Lydia - Vert Pistache | My Lenses Egy | https://mylensesegy.com/shop/lydia-vert-pistache/ |
+| 272 | Magic Color - Accio Hazel | See Light Optics (Egypt) | https://seelightoptics.com/product/magic-color-accio-hazel/ |
+| 273 | Magic Color - Charm Gray | Lens Aura EG | https://www.lensauraeg.com/products/magic-color-charm-gray-yearly?pr_prod_strat=e5_desc&pr_rec_id=c10542c3c&pr_rec_pid=7735330897987&pr_ref_pid=7735331094595&pr_request_id=afb1bc69-1bca-4fb7-adc7-a2d35d26a366-1798054732&pr_seq=uniform |
+| 274 | Magic Color - Golden Brown | Lens Aura EG | https://www.lensauraeg.com/products/magic-color-golden-brown-yearly?pr_prod_strat=e5_desc&pr_rec_id=defe71d69&pr_rec_pid=7735330963523&pr_ref_pid=7735330865219&pr_request_id=373deb39-9f38-44ae-9b34-a241b66ec77e-1798054412&pr_seq=uniform |
+| 275 | Magic Color - Harry Blue | Siam Centers (Egypt) | https://siamcenters.com/shop/magic-color-harry-blue/ |
+| 276 | Magic Color - Hermoine Green | Lens Aura EG | https://www.lensauraeg.com/products/magic-color-hermoine-green-monthly?pr_prod_strat=e5_desc&pr_rec_id=b30339ea4&pr_rec_pid=7735331094595&pr_ref_pid=7735331160131&pr_request_id=54787179-f73c-4e3a-a4df-5d6741d3fa3f-1797253729&pr_seq=uniform |
+| 277 | Magic Color - Oblivion Gray | See Light Optics (Egypt) | https://seelightoptics.com/product/magic-color-oblivion-gray/ |
+| 278 | Magic Color - Turquoise | See Light Optics (Egypt) | https://seelightoptics.com/product/magic-color-turquoise/ |
+| 279 | Magic Color - Ultra Violet | See Light Optics (Egypt) | https://seelightoptics.com/ |
 | 280 | Naturèl - 1 Day - Core Blue | EyeCare Egypt | https://eyecareeg.com/product/natural-core-blue-yearly-contact-lenses |
 | 281 | Naturèl - 1 Day - Core Green | Eyez Egypt | https://eyez.com.eg/products/naturel-core-green?pr_prod_strat=e5_desc&pr_rec_id=a99924976&pr_rec_pid=5007206056071&pr_ref_pid=4778252861575&pr_request_id=94f9a35e-ae62-427d-84ad-4cf35d86c109-1797175579&pr_seq=uniform |
 | 282 | Naturèl - 1 Day - Core Ivory | Siam Centers Egypt | https://siamcenters.com/shop/naturel-core-ivory/ |
@@ -226,12 +296,20 @@ Integrated: 221 photos. Existing embedded photos (ids 7-17) preserved and not li
 | 301 | Naturèl - La Loliet | Adasat | https://adasat.com/ar/collections/hazel |
 | 302 | Naturèl - Limit 1 Day - La Agate | Nain Sukh | https://nainsukh.com/collections/naturel-colored-lenses |
 | 303 | Naturèl - Limit 1 Day - La Quartzo | Cocyta | https://cocyta.com/collections/lenses/products/desio-attitude-collection-1-tone-colored-lenses-sublime-grey-original?_pos=55&_fid=c742138b6&_ss=c |
+| 304 | TRI-KOLOR - BLUE | Pharmazone (Kuwait/MENA) | https://pharmazone.com/ar/collections/tri-kolor/products/tri-kolor-monthly-colored-soft-lenses-2pcs-blue |
+| 305 | TRI-KOLOR - BLUE GRAY | Pharmazone (Kuwait/MENA) | https://pharmazone.com/ar/collections/tri-kolor/products/tri-kolor-monthly-colored-soft-lenses-2pcs-blue-gray |
+| 306 | TRI-KOLOR - DARK GREEN | Pharmazone (Kuwait/MENA) | https://pharmazone.com/ar/collections/tri-kolor/products/tri-kolor-monthly-colored-soft-lenses-2pcs-dark-green |
+| 307 | TRI-KOLOR - GRAY | Pharmazone (Kuwait/MENA) | https://pharmazone.com/ar/collections/tri-kolor/products/tri-kolor-monthly-colored-soft-lenses-2pcs-gray |
+| 308 | TRI-KOLOR - GREEN | Pharmazone (Kuwait/MENA) | https://pharmazone.com/ar/collections/tri-kolor/products/tri-kolor-monthly-colored-soft-lenses-2pcs-green |
+| 309 | TRI-KOLOR - HAZEL | Pharmazone (Kuwait/MENA) | https://pharmazone.com/ar/collections/tri-kolor/products/tri-kolor-monthly-colored-soft-lenses-2pcs-hazel |
+| 310 | TRI-KOLOR - STYLISH BROWN | Pharmazone (Kuwait/MENA) | https://pharmazone.com/ar/collections/tri-kolor/products/tri-kolor-monthly-colored-soft-lenses-2pcs-stylish-brown |
+| 311 | TRI-KOLOR - STYLISH GRAY | Pharmazone (Kuwait/MENA) | https://pharmazone.com/ar/collections/tri-kolor/products/tri-kolor-monthly-colored-soft-lenses-2pcs-stylish-gray |
 | 313 | Adore | Adore Lenses (adoresa.com) | https://adoresa.com/%D9%85%D8%AD%D9%84%D9%88%D9%84-%D8%B9%D8%AF%D8%B3%D8%A7%D8%AA/p1822744737 |
 | 314 | Bio True | Bausch + Lomb Indonesia (official) | https://www.bausch.co.id/id-id/our-products/contact-lens-care/soft-lens-multi-purpose-solutions/biotrue-mps-new/ |
 | 315 | Renu | Noon Egypt | https://www.noon.com/egypt-en/renu-multiplus-eye-lenses-solution-from-bausch-lomb-240ml/Z7AC6C3A524798D044DA1Z/p/ |
 | 317 | Desio Solution | Desio (desiolens.com official) | https://desiolens.com/ar/collections/all?page=2 |
 
-## Not yet sourced in this wave
+## Not yet sourced
 
 - 7 Multi Focal — Ambiguous: Bausch & Lomb sells several multifocal lines (PureVision Multi-Focal, SofLens Multi-Focal, ULTRA for Presbyopia); no source ties the bare catalog title 'Multi Focal' to one exact line, so no guess made.
 - 18 Black Pupil HW — No source found identifying an exact 'Black Pupil HW' product/brand packaging; results were generic black/pupil cosmetic lenses and an unrelated Flexcon pupil listing.

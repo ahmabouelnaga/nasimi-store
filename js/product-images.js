@@ -670,6 +670,240 @@
   ],
   "303": [
     "https://cocyta.com/cdn/shop/products/resized-image-Promo-80_702x_63d47e79-d26d-474e-9326-ab5e02059575_1024x1024.webp?v=1660160544"
+  ],
+  "134": [
+    "https://lenzy.co/cdn/shop/products/bluef_900x.png?v=1627425727"
+  ],
+  "135": [
+    "https://sp-ao.shortpixel.ai/client/to_webp,q_lossy,ret_img,w_674,h_534/https://mylensesegy.com/wp-content/uploads/2026/01/Clear-Vision-Brown.webp"
+  ],
+  "136": [
+    "https://lenzy.co/cdn/shop/products/emmagrayf_900x.png?v=1627425729"
+  ],
+  "137": [
+    "https://lenzy.co/cdn/shop/products/galaxygrayf_900x.png?v=1627425730"
+  ],
+  "138": [
+    "https://lenzy.co/cdn/shop/products/goldenyellowf_900x.png?v=1627425731"
+  ],
+  "139": [
+    "https://lenzy.co/cdn/shop/products/gray3tf_900x.png?v=1627425732"
+  ],
+  "140": [
+    "https://lenzy.co/cdn/shop/products/green3tf_900x.png?v=1627425734"
+  ],
+  "141": [
+    "https://lenzy.co/cdn/shop/products/hazelf_900x.png?v=1627425734"
+  ],
+  "142": [
+    "https://sp-ao.shortpixel.ai/client/to_webp,q_lossy,ret_img,w_674,h_534/https://mylensesegy.com/wp-content/uploads/2026/01/Clear-Vision-Jewel-Brown.webp"
+  ],
+  "143": [
+    "https://lenzy.co/cdn/shop/products/marinf_900x.png?v=1627425736"
+  ],
+  "144": [
+    "https://lenzy.co/cdn/shop/products/mistygrayf_900x.png?v=1627425737"
+  ],
+  "145": [
+    "https://ghazalyeg.com/cdn/shop/files/oceangrayf_540x.png?v=1750251051"
+  ],
+  "146": [
+    "https://lenzy.co/cdn/shop/products/pistachiof_900x.png?v=1627425739"
+  ],
+  "147": [
+    "https://lenzy.co/cdn/shop/products/burehaezlf_900x.png?v=1627425740"
+  ],
+  "148": [
+    "https://ghazalyeg.com/cdn/shop/files/rachelgrayf_540x.png?v=1750251045"
+  ],
+  "149": [
+    "https://lenzy.co/cdn/shop/products/selenagrayf_900x.png?v=1627425742"
+  ],
+  "150": [
+    "https://lenzy.co/cdn/shop/products/sunsetf_900x.png?v=1627425743"
+  ],
+  "151": [
+    "https://sp-ao.shortpixel.ai/client/to_webp,q_lossy,ret_img,w_700,h_512/https://mylensesegy.com/wp-content/uploads/2026/01/Clear-Vision-True-Sapphire.jpg"
+  ],
+  "152": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Argan-28-1-scaled.jpeg"
+  ],
+  "153": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Natural-Blue.jpg"
+  ],
+  "154": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Cat-Eye-14-1-scaled.jpeg"
+  ],
+  "155": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Natural-Gray-33-1-scaled.jpeg"
+  ],
+  "156": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Natural-Green-34-2-1-scaled.jpeg"
+  ],
+  "157": [
+    "https://lenstore.ae/media/catalog/product/cache/fb3452299703343d3af6cfb226b4b33c/h/a/hazel_32_1.jpg"
+  ],
+  "158": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Honey-36-1-scaled.jpeg"
+  ],
+  "159": [
+    "https://dahablenses.ae/cdn/shop/files/kaf.webp?v=1759499986&width=1024"
+  ],
+  "160": [
+    "https://mylensesegy.com/wp-content/uploads/2025/01/Lumirere-Blue-1-scaled.jpeg"
+  ],
+  "161": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Lumriere-Gray-3-scaled.jpeg"
+  ],
+  "162": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Lumiere-Hazel-2-1-scaled.jpeg"
+  ],
+  "163": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Olive-44-scaled.jpeg"
+  ],
+  "164": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Sky-13-1-scaled.jpeg"
+  ],
+  "165": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Smokey-42-scaled.jpeg"
+  ],
+  "166": [
+    "https://mylensesegy.com/wp-content/uploads/2024/12/Solitaire-4-scaled.jpeg"
+  ],
+  "243": [
+    "https://adasat.com/cdn/shop/files/GRAY_29546b87-d465-4db5-b6b5-cc83e9632b30.jpg?v=1729858642&width=900"
+  ],
+  "244": [
+    "https://adasat.com/cdn/shop/files/ALOEBLUE.jpg?v=1729858458&width=900"
+  ],
+  "245": [
+    "https://adasat.com/cdn/shop/files/ALOEGRAY.jpg?v=1729858561&width=1214"
+  ],
+  "246": [
+    "https://adasat.com/cdn/shop/files/PIXIEBROWN.jpg?v=1729858362&width=900"
+  ],
+  "247": [
+    "https://ewink.shop/wp-content/uploads/2023/10/Lorans-Kadet-Blue-1--450x450.webp"
+  ],
+  "248": [
+    "https://armellaegypt.com/cdn/shop/files/lorans-kadet-gray-2.webp?v=1796572055&width=750"
+  ],
+  "249": [
+    "https://api.cezma.cloud/storage/thumbnails/products/web/1739564389temp8200708041028806711.png"
+  ],
+  "250": [
+    "https://www.eyecareeg.com/uploads/products/blue--2--mq57Qc3XOV.webp"
+  ],
+  "251": [
+    "https://adasat.com/cdn/shop/products/luminous-crystal.jpg?v=1691671338&width=675"
+  ],
+  "252": [
+    "https://www.eyecareeg.com/uploads/products/dazzling-green--2--3_DXYgzBwF.webp"
+  ],
+  "253": [
+    "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/12/960442/1.jpg?2310"
+  ],
+  "254": [
+    "https://www.eyecareeg.com/uploads/products/green--2---ej4Zb3CF9.webp"
+  ],
+  "255": [
+    "https://adasat.com/cdn/shop/products/luminous-hazel_7ee2af86-2fbb-4b2e-998d-4c37c11a81ed.jpg?v=1691672006&width=900"
+  ],
+  "256": [
+    "https://cdn.salla.sa/njwpa/yIuNKWIeQy5uFpRfpYRn5FxxsZlNURqfukeP5SU2.png"
+  ],
+  "257": [
+    "https://adasat.com/cdn/shop/products/luminous-latin-gray_875c58d4-ce9b-4007-84dc-3d1e01aaf3e8.jpg?v=1691672029&width=900"
+  ],
+  "258": [
+    "https://luminous.ma/wp-content/uploads/2026/09/lazord-02.png"
+  ],
+  "259": [
+    "https://adasat.com/cdn/shop/products/luminous-lemon.jpg?v=1691671416&width=1214"
+  ],
+  "260": [
+    "https://lenzy.co/cdn/shop/files/5-almond-green_900x.jpg?v=1698060312"
+  ],
+  "261": [
+    "https://seelightoptics.com/wp-content/uploads/2025/03/Blue-Paradise-w.png"
+  ],
+  "262": [
+    "https://ewink.shop/wp-content/uploads/2023/09/307691774_495111959297161_8919935408802410165_n.jpg"
+  ],
+  "263": [
+    "https://lenzy.co/cdn/shop/files/2-eden-blue_900x.jpg?v=1698060017"
+  ],
+  "264": [
+    "https://i0.wp.com/mylensesegy.com/wp-content/uploads/2022/05/Lydia-Green-Jad1.jpg?fit=700%2C700&ssl=1"
+  ],
+  "265": [
+    "https://hvoptics.com/cdn/shop/products/Lydia-GRIS-PARIS2_uY4jCrlBC.jpg?v=1715682153&width=2500"
+  ],
+  "266": [
+    "https://mylensesegy.com/wp-content/uploads/2022/05/Lydia-GRIS-PERLE2.jpg"
+  ],
+  "267": [
+    "https://hvoptics.com/cdn/shop/products/Lydia-Hazel2_I7hAIUX4l_f9b38613-3aae-4e84-8c83-d3a2b2d6758a.jpg?v=1715682343&width=2500"
+  ],
+  "268": [
+    "https://lenzy.co/cdn/shop/files/1-ocean-grey_900x.jpg?v=1698059787"
+  ],
+  "269": [
+    "https://lenzy.co/cdn/shop/files/sm_900x.jpg?v=1698059713"
+  ],
+  "270": [
+    "https://ewink.shop/wp-content/uploads/2023/09/8-vert-amazone.jpg"
+  ],
+  "271": [
+    "https://i0.wp.com/mylensesegy.com/wp-content/uploads/2022/05/1vert-pistache.jpg?fit=700%2C700&ssl=1"
+  ],
+  "272": [
+    "https://seelightoptics.com/wp-content/uploads/2025/03/Accio-Hazel-03-700x841.jpg"
+  ],
+  "273": [
+    "https://www.lensauraeg.com/cdn/shop/files/Magic-Color-Charm-Grey-0.jpg?v=1782992635&width=600"
+  ],
+  "274": [
+    "https://www.lensauraeg.com/cdn/shop/files/Magic-Color-Golden-Brown-1.jpg?v=1782992636&width=600"
+  ],
+  "275": [
+    "https://siamcenters.com/wp-content/uploads/2022/05/Magic-Color-HARRY-BLUE-3.jpg"
+  ],
+  "276": [
+    "https://www.lensauraeg.com/cdn/shop/files/Magic-Color-Hermoine-Green.jpg?v=1782992639&width=416"
+  ],
+  "277": [
+    "https://seelightoptics.com/wp-content/uploads/2025/03/Oblivion-Gray-03.jpg"
+  ],
+  "278": [
+    "https://seelightoptics.com/wp-content/uploads/2025/03/Tirquoise-03.jpg"
+  ],
+  "279": [
+    "https://seelightoptics.com/wp-content/uploads/2025/03/Ultra-Violet-01-800x800.jpg"
+  ],
+  "304": [
+    "https://pharmazone.com/cdn/shop/files/59786-Tri-Kolor_Monthly_Colored_Soft_Lenses_2pcs_-_Blue_b0c716b9-c88a-4bdd-b89c-4245e097e648.webp?v=1788951234&width=1080"
+  ],
+  "305": [
+    "https://pharmazone.com/cdn/shop/files/59785-Tri-Kolor_Monthly_Colored_Soft_Lenses_2pcs_-_Blue_Gray_012c5345-a61b-41ea-9923-68867ffa0fe3.webp?v=1788951235&width=1080"
+  ],
+  "306": [
+    "https://pharmazone.com/cdn/shop/files/59787-Tri-Kolor_Monthly_Colored_Soft_Lenses_2pcs_-_Dark_Green_d317dadf-af6a-4012-95bc-aada4bdae7fe.webp?v=1788951235&width=1080"
+  ],
+  "307": [
+    "https://pharmazone.com/cdn/shop/files/59789-Tri-Kolor_Monthly_Colored_Soft_Lenses_2pcs_-_Gray_05c212d7-6858-4378-9b9f-3bcdda9d5e36.webp?v=1788951235&width=1080"
+  ],
+  "308": [
+    "https://pharmazone.com/cdn/shop/files/59788-Tri-Kolor_Monthly_Colored_Soft_Lenses_2pcs_-_Green_ea3fa2b6-6210-4e42-8f5b-f1e948955615.webp?v=1788951234&width=1080"
+  ],
+  "309": [
+    "https://pharmazone.com/cdn/shop/files/59790-Tri-Kolor_Monthly_Colored_Soft_Lenses_2pcs_-_Hazel_d8b4ae0b-4e98-4f98-bd32-690f007aa046.webp?v=1788951234&width=1080"
+  ],
+  "310": [
+    "https://pharmazone.com/cdn/shop/files/59792-Tri-Kolor_Monthly_Colored_Soft_Lenses_2pcs_-_Stylish_Brown_131e01db-8b92-4079-9efa-36debea7376e.webp?v=1788951234&width=1080"
+  ],
+  "311": [
+    "https://pharmazone.com/cdn/shop/files/59791-Tri-Kolor_Monthly_Colored_Soft_Lenses_2pcs_-_Stylish_Gray_bec79967-eeab-4d39-b4b6-4384d66ca228.webp?v=1788951234&width=1080"
   ]
 };
   Object.keys(photos).forEach(function (id) {
